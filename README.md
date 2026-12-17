@@ -1,52 +1,42 @@
-## Hi there 👋
+<img alt="Hi, I'm Chris – Full-stack software engineer" src="./profile/banner-dark.svg" width="100%" />
 
-**Languages and Tools:**
+<img alt="Languages and tools" src="./profile/tech-dark.svg" width="100%" />
 
-<img align="left" width="32px" title="AWS" alt="AWS" src="https://api.iconify.design/mdi/aws.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Quarkus" alt="Quarkus" src="https://api.iconify.design/simple-icons/quarkus.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Git" alt="Git" src="https://api.iconify.design/cib/git.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="GitHub" alt="GitHub" src="https://api.iconify.design/codicon/github.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Debian" alt="Debian" src="https://api.iconify.design/simple-icons/debian.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Linux" alt="Linux" src="https://api.iconify.design/cib/linux.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Docker" alt="Docker" src="https://api.iconify.design/cib/docker.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Java" alt="Java" src="https://api.iconify.design/cib/java.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="TypeScript" alt="TypeScript" src="https://api.iconify.design/cib/typescript.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Go" alt="Go" src="https://api.iconify.design/cib/go.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Python" alt="Python" src="https://api.iconify.design/cib/python.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Bash" alt="Bash" src="https://api.iconify.design/codicon/terminal-bash.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Angular" alt="Angular" src="https://api.iconify.design/cib/angular.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Css" alt="Css" src="https://api.iconify.design/el/css.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Sass" alt="Sass" src="https://api.iconify.design/mdi/sass.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Html" alt="Html" src="https://api.iconify.design/icomoon-free/html-five.svg?box=true&color=%23CCC&height=auto" />
+### 🛠️ Side projects
 
-<br />
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4><a href="https://github.com/holomekc/wism">🔥 wism</a></h4>
+      Local, push-based bridge for WOLF ISM7 / WOLF Link heating gateways to MQTT and Home Assistant.
+      <br /><br />
+      <a href="https://github.com/holomekc/wism/releases"><img src="https://img.shields.io/github/v/release/holomekc/wism?style=flat-square&color=58a6ff" alt="Release" /></a>
+      <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=flat-square" alt="HACS" /></a>
+      <a href="https://github.com/holomekc/wism/stargazers"><img src="https://img.shields.io/github/stars/holomekc/wism?style=flat-square&color=ffd166" alt="Stars" /></a>
+    </td>
+    <td width="33%" valign="top">
+      <h4><a href="https://github.com/holomekc/ioBroker.bshb">🏠 ioBroker.bshb</a></h4>
+      ioBroker adapter for the Bosch Smart Home Controller.
+      <br /><br />
+      <a href="https://www.npmjs.com/package/iobroker.bshb"><img src="https://img.shields.io/npm/v/iobroker.bshb?style=flat-square&color=58a6ff" alt="npm" /></a>
+      <a href="https://www.npmjs.com/package/iobroker.bshb"><img src="https://img.shields.io/npm/dm/iobroker.bshb?style=flat-square&color=3fb950" alt="Downloads" /></a>
+      <a href="https://github.com/holomekc/ioBroker.bshb/stargazers"><img src="https://img.shields.io/github/stars/holomekc/ioBroker.bshb?style=flat-square&color=ffd166" alt="Stars" /></a>
+    </td>
+    <td width="33%" valign="top">
+      <h4><a href="https://github.com/holomekc/bosch-smart-home-bridge">🔌 bosch-smart-home-bridge</a></h4>
+      TypeScript library to talk to the Bosch Smart Home Controller (powers ioBroker.bshb).
+      <br /><br />
+      <a href="https://www.npmjs.com/package/bosch-smart-home-bridge"><img src="https://img.shields.io/npm/v/bosch-smart-home-bridge?style=flat-square&color=58a6ff" alt="npm" /></a>
+      <a href="https://www.npmjs.com/package/bosch-smart-home-bridge"><img src="https://img.shields.io/npm/dm/bosch-smart-home-bridge?style=flat-square&color=3fb950" alt="Downloads" /></a>
+      <a href="https://github.com/holomekc/bosch-smart-home-bridge/stargazers"><img src="https://img.shields.io/github/stars/holomekc/bosch-smart-home-bridge?style=flat-square&color=ffd166" alt="Stars" /></a>
+    </td>
+  </tr>
+</table>
 
----
+<img alt="Smart home" src="./profile/smarthome-dark.svg" width="100%" />
 
-**Smart Home:**
+### 📊 Contributions
 
-<img align="left" width="32px" title="ioBroker" alt="ioBroker" src="https://api.iconify.design/mdi/iobroker.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Node-Red" alt="Node-Red" src="https://api.iconify.design/cib/node-red.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Home Assistant" alt="Home Assistant" src="https://api.iconify.design/simple-icons/homeassistant.svg?box=true&color=%23CCC&height=auto" />
-<img align="left" width="32px" title="Pi" alt="Pi" src="https://api.iconify.design/simple-icons/raspberrypi.svg?box=true&color=%23CCC&height=auto" />
+<img alt="3D contribution graph" src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
 
-<br />
-
----
-<img align="center" src="https://github-readme-stats.vercel.app/api?username=holomekc&show_icons=true&theme=material-palenight" lt="holomekc github stats" />
-<img align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=holomekc&layout=compact&theme=material-palenight" />
-
-<!--
-**holomekc/holomekc** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img alt="Snake eating my contribution graph" src="./profile/snake-dark.svg" width="100%" />

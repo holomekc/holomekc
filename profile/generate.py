@@ -470,13 +470,15 @@ def shipped(releases):
     x0, x1 = 110, width - 110
     step = (x1 - x0) / max(n - 1, 1)
     items = []
+    releases = list(reversed(releases))  # time runs left -> right, newest on the right
+    last = n - 1
     for i, (date, repo, tag) in enumerate(releases):
         x = x0 + i * step
         d = dt.datetime.fromisoformat(date.replace("Z", "+00:00")).strftime("%d %b %Y")
         items.append(
             f'<g class="pt" style="animation-delay:{0.4 + i * 0.25:.2f}s">'
-            f'<circle cx="{x:.0f}" cy="70" r="{9 if i == 0 else 7}" fill="@card2@" stroke="{"@green@" if i == 0 else "@accent@"}" stroke-width="3"/>'
-            + (f'<circle class="ping" cx="{x:.0f}" cy="70" r="9" fill="none" stroke="@green@" stroke-width="2"/>' if i == 0 else "")
+            f'<circle cx="{x:.0f}" cy="70" r="{9 if i == last else 7}" fill="@card2@" stroke="{"@green@" if i == last else "@accent@"}" stroke-width="3"/>'
+            + (f'<circle class="ping" cx="{x:.0f}" cy="70" r="9" fill="none" stroke="@green@" stroke-width="2"/>' if i == last else "")
             + f'<text x="{x:.0f}" y="44" text-anchor="middle" class="date">{d}</text>'
             f'<text x="{x:.0f}" y="104" text-anchor="middle" class="repo">{repo}</text>'
             f'<text x="{x:.0f}" y="124" text-anchor="middle" class="tag">{tag}</text></g>'
@@ -487,8 +489,8 @@ def shipped(releases):
 .date{{font-family:{MONO};font-size:12px;fill:@muted@}}
 .repo{{font-family:{SANS};font-size:14px;font-weight:600;fill:@fg@}}
 .tag{{font-family:{MONO};font-size:12px;fill:@accent2@}}
-.ln{{stroke-dasharray:{x1 - x0:.0f};animation:draw 1.2s ease-out both}}
-@keyframes draw{{from{{stroke-dashoffset:{x1 - x0:.0f}}}to{{stroke-dashoffset:0}}}}
+.ln{{stroke-dasharray:{x1 - x0 + 80:.0f};animation:draw 1.2s ease-out both}}
+@keyframes draw{{from{{stroke-dashoffset:{x1 - x0 + 80:.0f}}}to{{stroke-dashoffset:0}}}}
 .pt{{animation:in .5s ease-out both}}
 @keyframes in{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
 .ping{{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}}
@@ -496,7 +498,8 @@ def shipped(releases):
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
 <text x="{width / 2:.0f}" y="16" text-anchor="middle" class="h">RECENTLY SHIPPED</text>
-<line class="ln" x1="{x0}" y1="70" x2="{x1}" y2="70" stroke="@line@" stroke-width="2"/>
+<line class="ln" x1="{x0 - 40}" y1="70" x2="{x1 + 40}" y2="70" stroke="@line@" stroke-width="2"/>
+<path class="pt" style="animation-delay:1.2s" d="M{x1 + 40} 64 L{x1 + 50} 70 L{x1 + 40} 76" fill="none" stroke="@line@" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 {''.join(items)}
 </svg>
 """

@@ -42,6 +42,8 @@ PROJECTS = [
          desc="Rust library, MQTT bridge and native Home Assistant integration for the Bosch Smart Home Controller."),
     dict(repo="wism", title="wism", icon=("mdi", "radiator"), color="#ff8c42", npm=None,
          desc="Local, push-based bridge for WOLF heating gateways to MQTT and Home Assistant."),
+    dict(repo="wiremock", title="wiremock", icon=("mdi", "monitor-dashboard"), color="#3fb950", npm=None,
+         desc="WireMock with a web GUI: manage mappings, files and request journals in the browser."),
 ]
 LANG_COLORS = {"Rust": "#dea584", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Java": "#b07219",
                "Python": "#3572A5", "Go": "#00ADD8"}

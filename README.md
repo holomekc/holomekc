@@ -13,6 +13,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/holomekc/wism"><img alt="wism – local, push-based bridge for WOLF heating gateways to MQTT and Home Assistant" src="https://raw.githubusercontent.com/holomekc/holomekc/output/card-wism.svg" width="32%" /></a>
+  <a href="https://github.com/holomekc/wiremock"><img alt="wiremock – WireMock with a web GUI for mappings, files and request journals" src="https://raw.githubusercontent.com/holomekc/holomekc/output/card-wiremock.svg" width="32%" /></a>
 </p>
 
 <img alt="Recently shipped" src="https://raw.githubusercontent.com/holomekc/holomekc/output/shipped.svg" width="100%" />

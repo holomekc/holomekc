@@ -3,7 +3,11 @@ name: Update profile images
 # Images live on the "output" branch (always a single commit), so main stays clean.
 on:
   schedule:
-    - cron: "5 * * * *"   # hourly: banner phase, project cards, releases
+    # Banner phase, project cards, releases: twice per Berlin day phase (morning, day, evening, night),
+    # at odd minutes because GitHub delays or drops scheduled runs at the full hour. Times are UTC and
+    # fall inside the phase in winter and summer time.
+    - cron: "13 5,8,16,21 * * *"
+    - cron: "43 6,9,17,22 * * *"
     - cron: "17 3 * * *"  # daily: also 3D contribution graph + snake
   push:
     branches: [main]

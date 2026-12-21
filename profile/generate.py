@@ -132,7 +132,7 @@ def fetch_projects():
             p["downloads"] = get_json(f"https://api.npmjs.org/downloads/point/last-month/{p['npm']}")["downloads"]
 
 
-def fetch_releases(limit=4, per_repo=1):
+def fetch_releases(limit=4, per_repo=2):
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=540)
     repos = get_json(f"https://api.github.com/users/{USER}/repos?per_page=100&sort=pushed", github=True)
     out = []

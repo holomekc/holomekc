@@ -31,14 +31,17 @@ PHRASES = [
 CHIPS = ["Java", "Quarkus", "AWS", "TypeScript", "Angular", "Rust"]
 HOBBIES = "after hours: \U0001F3E0 smart home \u00b7 \U0001F3AE gaming"
 
+# order = order on the profile: the accent sweep runs through the cards in this order
 PROJECTS = [
-    dict(repo="wism", title="wism", icon=("mdi", "radiator"), color="#ff8c42", npm=None,
-         desc="Local, push-based bridge for WOLF heating gateways to MQTT and Home Assistant."),
-    dict(repo="ioBroker.bshb", title="ioBroker.bshb", icon=("mdi", "home-automation"), color="#58a6ff",
-         npm="iobroker.bshb", desc="ioBroker adapter for the Bosch Smart Home Controller."),
     dict(repo="bosch-smart-home-bridge", title="bosch-smart-home-bridge", icon=("mdi", "api"), color="#bc8cff",
          npm="bosch-smart-home-bridge",
          desc="TypeScript library for the Bosch Smart Home Controller. Powers ioBroker.bshb."),
+    dict(repo="ioBroker.bshb", title="ioBroker.bshb", icon=("mdi", "home-automation"), color="#58a6ff",
+         npm="iobroker.bshb", desc="ioBroker adapter for the Bosch Smart Home Controller."),
+    dict(repo="bshb-rs", title="bshb-rs", icon=("simple-icons", "rust"), color="#dea584", npm=None,
+         desc="Rust library, MQTT bridge and native Home Assistant integration for the Bosch Smart Home Controller."),
+    dict(repo="wism", title="wism", icon=("mdi", "radiator"), color="#ff8c42", npm=None,
+         desc="Local, push-based bridge for WOLF heating gateways to MQTT and Home Assistant."),
 ]
 LANG_COLORS = {"Rust": "#dea584", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Java": "#b07219",
                "Python": "#3572A5", "Go": "#00ADD8"}
@@ -65,7 +68,8 @@ SMARTHOME = [
     ("Raspberry Pi", "logos", "raspberry-pi", None),
 ]
 UI_ICONS = [("", "octicon", "star-16", None), ("", "octicon", "download-16", None),
-            ("", "octicon", "tag-16", None)] + [("", p["icon"][0], p["icon"][1], None) for p in PROJECTS]
+            ("", "octicon", "tag-16", None), ("", "mdi", "router-wireless", None),
+            ("", "mdi", "puzzle", None)] + [("", p["icon"][0], p["icon"][1], None) for p in PROJECTS]
 
 # ---------------------------------------------------------------- style
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
@@ -407,8 +411,15 @@ def strip(heading, items, icons, per_row=9):
 
 
 # ---------------------------------------------------------------- project cards
+# Accent sweep: one light runs through all cards in turn. A card's bar enters when the previous
+# card's bar reaches its right edge (one slot); crossing a card takes 1.5 slots (bar 160 px, card 320 px).
+SWEEP_SLOT, SWEEP_PAUSE = 1.0, 2.0
+
+
 def card(p, icons, index):
     w, h = 320, 184
+    period = len(PROJECTS) * SWEEP_SLOT + SWEEP_PAUSE
+    travel = 1.5 * SWEEP_SLOT / period * 100
     title_size = 19 if len(p["title"]) <= 18 else 15
     desc = "".join(
         f'<text x="20" y="{86 + i * 18}" class="desc">{line}</text>' for i, line in enumerate(wrap(p["desc"], 40)[:3])
@@ -438,8 +449,8 @@ def card(p, icons, index):
 .ttl{{font-family:{SANS};font-weight:700;fill:@fg@}}
 .desc{{font-family:{SANS};font-size:13px;fill:@muted@}}
 .stat{{font-family:{SANS};font-size:12.5px;fill:@muted@}}
-.sw{{animation:sw 5s ease-in-out {index * 1.2:.1f}s infinite}}
-@keyframes sw{{from{{transform:translateX(-200px)}}to{{transform:translateX({w + 40}px)}}}}
+.sw{{animation:sw {period}s linear {index * SWEEP_SLOT:.1f}s infinite both}}
+@keyframes sw{{0%{{transform:translateX(-160px)}}{travel:.1f}%{{transform:translateX({w}px)}}100%{{transform:translateX({w}px)}}}}
 .in{{animation:in .6s ease-out {0.15 + index * 0.15:.2f}s both}}
 @keyframes in{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
@@ -506,6 +517,68 @@ def shipped(releases):
     return fill(svg, T)
 
 
+# ---------------------------------------------------------------- Bosch ecosystem
+BOSCH = "#ff5c6c"
+
+
+def eco_node(icons, x, y, w, label, sub, icon, color, delay):
+    tint = None if icon[0] == "logos" else color
+    return (f'<g class="nd" style="animation-delay:{delay}s">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="46" rx="12" fill="@card1@" stroke="{color}" stroke-opacity=".7" stroke-width="1.5"/>'
+            f'<rect x="{x + 10}" y="{y + 9}" width="28" height="28" rx="8" fill="{color}" fill-opacity=".14"/>'
+            + icon_svg(icons, icon, x + 15, y + 14, 18, tint)
+            + f'<text x="{x + 48}" y="{y + 21}" class="nl">{label}</text>'
+            f'<text x="{x + 48}" y="{y + 37}" class="ns">{sub}</text></g>')
+
+
+def eco_flow(d, color, dur, delay):
+    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-opacity=".35" stroke-width="2"/>'
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="6 14" class="fl" style="animation-duration:{dur}s"/>'
+            f'<circle r="4" fill="{color}"><animateMotion dur="{dur * 1.6:.1f}s" begin="{delay}s" repeatCount="indefinite" path="{d}"/></circle>')
+
+
+def ecosystem(icons):
+    """One controller, two stacks: the TypeScript line for ioBroker and the Rust line for Home Assistant."""
+    P = {p["repo"]: p for p in PROJECTS}
+    ts, rs, ha = "#3178c6", P["bshb-rs"]["color"], "#18BCF2"
+    width, height = 980, 280
+    parts = [
+        eco_flow("M210 140 C 250 140, 250 82, 290 82", ts, 2.4, 0),
+        eco_flow("M490 82 H 560", ts, 2.4, .4),
+        eco_flow("M740 82 H 790", ts, 2.4, .8),
+        eco_flow("M210 140 C 250 140, 250 197, 290 197", rs, 1.6, .2),
+        eco_flow("M490 197 C 525 197, 525 167, 560 167", rs, 1.6, .5),
+        eco_flow("M490 197 C 525 197, 525 227, 560 227", rs, 1.6, .7),
+        eco_flow("M740 167 C 765 167, 765 197, 790 197", ha, 1.6, .9),
+        eco_flow("M740 227 C 765 227, 765 197, 790 197", ha, 1.6, 1.1),
+        eco_node(icons, 30, 117, 180, "Controller", "Bosch SHC · local", ("mdi", "router-wireless"), BOSCH, 0),
+        eco_node(icons, 290, 59, 200, "smart-home-bridge", "TypeScript library",
+                 ("logos", "typescript-icon"), P["bosch-smart-home-bridge"]["color"], .2),
+        eco_node(icons, 560, 59, 180, "ioBroker.bshb", "adapter · npm", P["ioBroker.bshb"]["icon"],
+                 P["ioBroker.bshb"]["color"], .4),
+        eco_node(icons, 790, 59, 160, "ioBroker", "", ("mdi", "iobroker"), "#3399CC", .6),
+        eco_node(icons, 290, 174, 200, "bshb-rs", "Rust library", ("simple-icons", "rust"), rs, .2),
+        eco_node(icons, 560, 144, 180, "HA integration", "native · no broker", ("mdi", "puzzle"), ha, .4),
+        eco_node(icons, 560, 204, 180, "bshb-mqtt", "MQTT discovery", ("simple-icons", "mqtt"), "#A64CC9", .5),
+        eco_node(icons, 790, 174, 160, "Home Assistant", "", ("simple-icons", "homeassistant"), ha, .6),
+        f'<text x="390" y="50" text-anchor="middle" class="lane" fill="{ts}">TYPESCRIPT · SINCE 2019</text>',
+        f'<text x="390" y="266" text-anchor="middle" class="lane" fill="{rs}">RUST · SINCE 2026</text>',
+    ]
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Bosch Smart Home: bosch-smart-home-bridge and ioBroker.bshb for ioBroker, bshb-rs for Home Assistant">
+<style>.h{{font-family:{SANS};font-weight:700;font-size:13px;letter-spacing:2.5px;fill:@muted@}}
+.nl{{font-family:{SANS};font-weight:700;font-size:14px;fill:@fg@}}.ns{{font-family:{SANS};font-size:11.5px;fill:@muted@}}
+.lane{{font-family:{SANS};font-size:11px;font-weight:600;letter-spacing:1px}}
+.fl{{animation:fl linear infinite}}@keyframes fl{{to{{stroke-dashoffset:-40}}}}
+.nd{{animation:in .6s ease-out both}}
+@keyframes in{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="@card2@" stroke="@tile_stroke@"/>
+<text x="{width / 2}" y="24" text-anchor="middle" class="h">BOSCH SMART HOME · ONE CONTROLLER, TWO STACKS</text>
+{''.join(parts)}
+</svg>"""
+    return fill(svg, T)
+
+
 # ---------------------------------------------------------------- main
 def write(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -526,6 +599,7 @@ def main():
     write(out / "smarthome.svg", strip("SMART HOME", SMARTHOME, icons))
     for i, p in enumerate(PROJECTS):
         write(out / f"card-{p['repo'].lower()}.svg", card(p, icons, i))
+    write(out / "bosch.svg", ecosystem(icons))
     write(out / "shipped.svg", shipped(fetch_releases()))
     print("phase:", phase_now(), "->", sorted(f.name for f in out.glob("*.svg")))
 

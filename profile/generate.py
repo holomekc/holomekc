@@ -120,8 +120,9 @@ def fetch_icons(items):
     for prefix, names in by_prefix.items():
         data = get_json(f"https://api.iconify.design/{prefix}.json?icons={','.join(sorted(names))}")
         for name, icon in data["icons"].items():
-            icons[(prefix, name)] = (icon["body"], icon.get("width", data.get("width", 24)),
-                                     icon.get("height", data.get("height", 24)))
+            # Iconify leaves the size out when it is 16 (octicon)
+            icons[(prefix, name)] = (icon["body"], icon.get("width", data.get("width", 16)),
+                                     icon.get("height", data.get("height", 16)))
         missing = names - set(data["icons"])
         if missing:
             raise SystemExit(f"missing icons in {prefix}: {missing}")
@@ -429,7 +430,7 @@ def card(p, icons, index):
     stats, x = [], 20
     def stat(icon, text):
         nonlocal x
-        s = icon_svg(icons, ("octicon", icon), x, 152, 14, "@muted@") + f'<text x="{x + 19}" y="164" class="stat">{text}</text>'
+        s = icon_svg(icons, ("octicon", icon), x, 153, 14, "@muted@") + f'<text x="{x + 19}" y="164" class="stat">{text}</text>'
         x += 19 + len(text) * 7.4 + 16
         return s
     stats.append(stat("star-16", str(p["stars"])))
@@ -438,7 +439,7 @@ def card(p, icons, index):
     if p.get("version"):
         stats.append(stat("tag-16", p["version"]))
     lang = p.get("lang") or ""
-    lang_svg = (f'<circle cx="{w - 20 - len(lang) * 7 - 10}" cy="160" r="5" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>'
+    lang_svg = (f'<circle cx="{w - 20 - len(lang) * 6 - 11}" cy="160" r="5" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>'
                 f'<text x="{w - 20}" y="164" text-anchor="end" class="stat">{lang}</text>') if lang else ""
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{p['title']}: {p['desc']}">
 <defs>
@@ -529,7 +530,7 @@ def eco_node(icons, x, y, w, label, sub, icon, color, delay):
             f'<rect x="{x}" y="{y}" width="{w}" height="46" rx="12" fill="@card1@" stroke="{color}" stroke-opacity=".7" stroke-width="1.5"/>'
             f'<rect x="{x + 10}" y="{y + 9}" width="28" height="28" rx="8" fill="{color}" fill-opacity=".14"/>'
             + icon_svg(icons, icon, x + 15, y + 14, 18, tint)
-            + f'<text x="{x + 48}" y="{y + 21}" class="nl">{label}</text>'
+            + f'<text x="{x + 48}" y="{y + (21 if sub else 28)}" class="nl">{label}</text>'
             f'<text x="{x + 48}" y="{y + 37}" class="ns">{sub}</text></g>')
 
 

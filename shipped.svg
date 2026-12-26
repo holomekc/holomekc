@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" role="img" aria-label="Recently shipped: bshb-rs v0.1.0, wism v0.6.0, bshb-rs v0.2.0, bosch-smart-home-bridge 1.8.3">
+<style>
+.h{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;letter-spacing:3px;fill:#58a6ff}
+.date{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;fill:#9aa5b4}
+.repo{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;fill:#e6edf3}
+.tag{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;fill:#bc8cff}
+.ln{stroke-dasharray:760;animation:draw 1.2s ease-out both}
+@keyframes draw{from{stroke-dashoffset:760}to{stroke-dashoffset:0}}
+.pt{animation:in .5s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text x="450" y="16" text-anchor="middle" class="h">RECENTLY SHIPPED</text>
+<line class="ln" x1="70" y1="70" x2="830" y2="70" stroke="#3b4a6b" stroke-width="2"/>
+<path class="pt" style="animation-delay:1.2s" d="M830 64 L840 70 L830 76" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="pt" style="animation-delay:0.40s"><circle cx="110" cy="70" r="7" fill="#0d1117" stroke="#58a6ff" stroke-width="3"/><text x="110" y="44" text-anchor="middle" class="date">21 Dec 2026</text><text x="110" y="104" text-anchor="middle" class="repo">bshb-rs</text><text x="110" y="124" text-anchor="middle" class="tag">v0.1.0</text></g><g class="pt" style="animation-delay:0.65s"><circle cx="337" cy="70" r="7" fill="#0d1117" stroke="#58a6ff" stroke-width="3"/><text x="337" y="44" text-anchor="middle" class="date">21 Dec 2026</text><text x="337" y="104" text-anchor="middle" class="repo">wism</text><text x="337" y="124" text-anchor="middle" class="tag">v0.6.0</text></g><g class="pt" style="animation-delay:0.90s"><circle cx="563" cy="70" r="7" fill="#0d1117" stroke="#58a6ff" stroke-width="3"/><text x="563" y="44" text-anchor="middle" class="date">21 Dec 2026</text><text x="563" y="104" text-anchor="middle" class="repo">bshb-rs</text><text x="563" y="124" text-anchor="middle" class="tag">v0.2.0</text></g><g class="pt" style="animation-delay:1.15s"><circle cx="790" cy="70" r="9" fill="#0d1117" stroke="#3fb950" stroke-width="3"/><circle class="ping" cx="790" cy="70" r="9" fill="none" stroke="#3fb950" stroke-width="2"/><text x="790" y="44" text-anchor="middle" class="date">22 Dec 2026</text><text x="790" y="104" text-anchor="middle" class="repo">bosch-smart-home-bridge</text><text x="790" y="124" text-anchor="middle" class="tag">1.8.3</text></g>
+</svg>

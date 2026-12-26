@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t">
+<title id="t">Hi, I'm Chris (holomekc) – Full-stack software engineer</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#121a2f"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#bc8cff"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#58a6ff" stop-opacity="0.18"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="bodyglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f5e7b2" stop-opacity="0.35"/><stop offset="1" stop-color="#f5e7b2" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#22304d"/></pattern>
+<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.15"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="dotmask"><rect width="1200" height="320" fill="url(#fadeL)"/></mask>
+<mask id="moon"><rect width="1200" height="320" fill="#fff"/><circle cx="1160" cy="39" r="17" fill="#000"/></mask>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="c1"><rect class="type type1" x="70" y="72" width="130" height="34"/></clipPath>
+<path id="p1" d="M770 184C796 184 798 150 824 150"/>
+<path id="p2" d="M916 150C948 150 950 215 976 215"/>
+</defs>
+<style>
+text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace}
+.chiptxt{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;font-size:13px;fill:#e6edf3}
+.lbl{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;letter-spacing:2px;fill:#9aa5b4}
+.type{transform-box:fill-box;transform-origin:left}
+.type1{animation:type 1s steps(8) .3s both}
+@keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sub0{0%{transform:scaleX(0)}0.00%{transform:scaleX(0);animation-timing-function:steps(28)}8.12%{transform:scaleX(1)}20.00%{transform:scaleX(1);animation-timing-function:steps(28)}23.75%,100%{transform:scaleX(0)}}.sc0{animation:sub0 16s 1.5s infinite both}@keyframes sub1{0%{transform:scaleX(0)}25.00%{transform:scaleX(0);animation-timing-function:steps(19)}33.12%{transform:scaleX(1)}45.00%{transform:scaleX(1);animation-timing-function:steps(19)}48.75%,100%{transform:scaleX(0)}}.sc1{animation:sub1 16s 1.5s infinite both}@keyframes sub2{0%{transform:scaleX(0)}50.00%{transform:scaleX(0);animation-timing-function:steps(25)}58.13%{transform:scaleX(1)}70.00%{transform:scaleX(1);animation-timing-function:steps(25)}73.75%,100%{transform:scaleX(0)}}.sc2{animation:sub2 16s 1.5s infinite both}@keyframes sub3{0%{transform:scaleX(0)}75.00%{transform:scaleX(0);animation-timing-function:steps(26)}83.12%{transform:scaleX(1)}95.00%{transform:scaleX(1);animation-timing-function:steps(26)}98.75%,100%{transform:scaleX(0)}}.sc3{animation:sub3 16s 1.5s infinite both}
+.cursor{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.title{animation:rise .8s ease-out 1.1s both}
+.chip,.hob{transform-box:fill-box;transform-origin:center;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cl{transform-box:fill-box;transform-origin:left;animation:code 7s ease-in-out infinite both}
+@keyframes code{0%{transform:scaleX(0)}12%,82%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+.steady{opacity:.85}
+.lampon{animation:lampon .6s ease-out both}
+@keyframes lampon{from{opacity:0}to{opacity:.85}}
+.tv{animation:tv 2.6s steps(1) infinite}
+@keyframes tv{0%{opacity:.55;fill:#7aa2ff}12%{opacity:.9}25%{opacity:.6;fill:#a78bfa}38%{opacity:1}50%{opacity:.7;fill:#6ee7f9}63%{opacity:.95}76%{opacity:.5;fill:#7aa2ff}88%{opacity:.85}}
+.wifi path{animation:pulse 2.4s ease-in-out infinite}
+.wifi path:nth-child(2){animation-delay:.25s}.wifi path:nth-child(3){animation-delay:.5s}
+.cdot{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.15}40%{opacity:1}}
+.star{animation:twinkle 3.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.sun{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drift{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(620px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.subtxt:not(.s0){display:none}.lampon{opacity:.85}}
+</style>
+<rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="320" rx="18" fill="url(#dots)" mask="url(#dotmask)"/>
+<circle cx="890" cy="180" r="300" fill="url(#halo)"/>
+<circle class="star" cx="640" cy="40" r="1.3" fill="#e6edf3" style="animation-delay:0.0s"/><circle class="star" cx="700" cy="74" r="1.0" fill="#e6edf3" style="animation-delay:0.6s"/><circle class="star" cx="760" cy="28" r="1.5" fill="#e6edf3" style="animation-delay:1.2s"/><circle class="star" cx="822" cy="62" r="1.1" fill="#e6edf3" style="animation-delay:1.8s"/><circle class="star" cx="905" cy="32" r="1.4" fill="#e6edf3" style="animation-delay:2.4s"/><circle class="star" cx="965" cy="74" r="1.0" fill="#e6edf3" style="animation-delay:3.0s"/><circle class="star" cx="1012" cy="26" r="1.2" fill="#e6edf3" style="animation-delay:3.6s"/><circle class="star" cx="1082" cy="56" r="1.0" fill="#e6edf3" style="animation-delay:4.2s"/><circle class="star" cx="1185" cy="96" r="1.2" fill="#e6edf3" style="animation-delay:4.8s"/><circle class="star" cx="560" cy="24" r="1.0" fill="#e6edf3" style="animation-delay:5.4s"/><circle cx="1150" cy="46" r="72" fill="url(#bodyglow)"/><circle cx="1150" cy="46" r="18" fill="#f5e7b2" mask="url(#moon)" opacity="0.95"/>
+
+<g clip-path="url(#c1)"><text x="72" y="98" class="mono" font-size="20" fill="#58a6ff">❯ whoami</text></g>
+<rect class="cursor" x="178" y="82" width="10" height="20" fill="#58a6ff" opacity="0.8"/>
+<text x="68" y="164" class="title" font-size="64" font-weight="700" fill="url(#title)" letter-spacing="-1">Hi, I'm Chris</text>
+<clipPath id="sc0"><rect class="type sc0" x="70" y="182" width="343" height="30"/></clipPath><g clip-path="url(#sc0)" class="subtxt s0"><text x="72" y="204" class="mono" font-size="20" fill="#9aa5b4">Full-stack software engineer</text></g><clipPath id="sc1"><rect class="type sc1" x="70" y="182" width="234" height="30"/></clipPath><g clip-path="url(#sc1)" class="subtxt s1"><text x="72" y="204" class="mono" font-size="20" fill="#9aa5b4">Smart-home tinkerer</text></g><clipPath id="sc2"><rect class="type sc2" x="70" y="182" width="306" height="30"/></clipPath><g clip-path="url(#sc2)" class="subtxt s2"><text x="72" y="204" class="mono" font-size="20" fill="#9aa5b4">Uncharted &amp; Witcher 3 fan</text></g><clipPath id="sc3"><rect class="type sc3" x="70" y="182" width="319" height="30"/></clipPath><g clip-path="url(#sc3)" class="subtxt s3"><text x="72" y="204" class="mono" font-size="20" fill="#9aa5b4">Waiting for The Witcher 4…</text></g>
+<g class="chip" style="animation-delay:3.00s"><rect x="72" y="222" width="53" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="99" y="241" text-anchor="middle" class="chiptxt">Java</text></g><g class="chip" style="animation-delay:3.15s"><rect x="133" y="222" width="77" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="172" y="241" text-anchor="middle" class="chiptxt">Quarkus</text></g><g class="chip" style="animation-delay:3.30s"><rect x="218" y="222" width="45" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="240" y="241" text-anchor="middle" class="chiptxt">AWS</text></g><g class="chip" style="animation-delay:3.45s"><rect x="271" y="222" width="100" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="321" y="241" text-anchor="middle" class="chiptxt">TypeScript</text></g><g class="chip" style="animation-delay:3.60s"><rect x="379" y="222" width="77" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="418" y="241" text-anchor="middle" class="chiptxt">Angular</text></g><g class="chip" style="animation-delay:3.75s"><rect x="464" y="222" width="53" height="28" rx="14" fill="#0d1117" fill-opacity="0.35" stroke="#3b4a6b" stroke-width="1.5"/><text x="490" y="241" text-anchor="middle" class="chiptxt">Rust</text></g>
+<text x="72" y="288" class="mono hob" font-size="15" fill="#9aa5b4" style="animation-delay:4s">after hours: 🏠 smart home · 🎮 gaming</text>
+
+<use xlink:href="#p1" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-dasharray="4 5"/>
+<use xlink:href="#p2" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-dasharray="4 5"/>
+
+<rect x="600" y="118" width="170" height="128" rx="10" fill="#0f1729" stroke="#3b4a6b" stroke-width="2"/>
+<circle cx="615" cy="132" r="4" fill="#ff5f57"/><circle cx="628" cy="132" r="4" fill="#febc2e"/><circle cx="641" cy="132" r="4" fill="#28c840"/>
+<line x1="600" y1="144" x2="770" y2="144" stroke="#3b4a6b" stroke-width="1.5"/>
+<rect class="cl" x="614" y="156" width="72" height="6" rx="3" fill="#bc8cff" style="animation-delay:0.00s"/><rect class="cl" x="626" y="170" width="98" height="6" rx="3" fill="#58a6ff" style="animation-delay:0.35s"/><rect class="cl" x="638" y="184" width="60" height="6" rx="3" fill="#3fb950" style="animation-delay:0.70s"/><rect class="cl" x="638" y="198" width="84" height="6" rx="3" fill="#9aa5b4" style="animation-delay:1.05s"/><rect class="cl" x="626" y="212" width="44" height="6" rx="3" fill="#58a6ff" style="animation-delay:1.40s"/><rect class="cl" x="614" y="226" width="26" height="6" rx="3" fill="#bc8cff" style="animation-delay:1.75s"/>
+<text x="685" y="266" text-anchor="middle" class="lbl">CODE</text>
+
+<path d="M822 168H918A24 24 0 0 0 914 121A34 34 0 0 0 852 112A26 26 0 0 0 822 168Z" fill="#0f1729" stroke="#9fb3d1" stroke-width="3" stroke-linejoin="round"/>
+<circle class="cdot" cx="856" cy="148" r="3.5" fill="#58a6ff"/>
+<circle class="cdot" cx="871" cy="148" r="3.5" fill="#58a6ff" style="animation-delay:.3s"/>
+<circle class="cdot" cx="886" cy="148" r="3.5" fill="#58a6ff" style="animation-delay:.6s"/>
+<text x="870" y="190" text-anchor="middle" class="lbl">CLOUD</text>
+
+<line x1="955" y1="268" x2="1170" y2="268" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(1060 268) scale(0.8) translate(-930 -268)">
+<rect x="985" y="96" width="18" height="40" fill="#0f1729" stroke="#9fb3d1" stroke-width="3"/>
+<rect x="840" y="150" width="180" height="118" fill="#0f1729" stroke="#9fb3d1" stroke-width="3"/>
+<path d="M824 153 930 84l106 69z" fill="#0f1729" stroke="#9fb3d1" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="930" cy="126" r="10" fill="#1a2338" stroke="#9fb3d1" stroke-width="2.5"/>
+<rect x="858" y="168" width="42" height="34" rx="3" fill="#1a2338"/><rect x="962" y="168" width="42" height="34" rx="3" fill="#1a2338"/><rect x="858" y="220" width="42" height="34" rx="3" fill="#1a2338"/><rect x="962" y="220" width="42" height="34" rx="3" fill="#1a2338"/>
+<rect class="tv" x="858" y="220" width="42" height="34" rx="3" fill="#7aa2ff" filter="url(#glow)" style=""/>
+<path d="M879.0 168v34M858 185.0h42" stroke="#9fb3d1" stroke-width="2"/><rect x="858" y="168" width="42" height="34" rx="3" fill="none" stroke="#9fb3d1" stroke-width="2.5"/><path d="M983.0 168v34M962 185.0h42" stroke="#9fb3d1" stroke-width="2"/><rect x="962" y="168" width="42" height="34" rx="3" fill="none" stroke="#9fb3d1" stroke-width="2.5"/><path d="M879.0 220v34M858 237.0h42" stroke="#9fb3d1" stroke-width="2"/><rect x="858" y="220" width="42" height="34" rx="3" fill="none" stroke="#9fb3d1" stroke-width="2.5"/><path d="M983.0 220v34M962 237.0h42" stroke="#9fb3d1" stroke-width="2"/><rect x="962" y="220" width="42" height="34" rx="3" fill="none" stroke="#9fb3d1" stroke-width="2.5"/>
+<circle cx="930" cy="126" r="10" fill="none" stroke="#9fb3d1" stroke-width="2.5"/>
+<rect x="911" y="214" width="38" height="54" rx="3" fill="#1a2338" stroke="#9fb3d1" stroke-width="2.5"/>
+<circle cx="941" cy="243" r="2.5" fill="#9fb3d1"/>
+<g class="wifi" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round">
+<path d="M922 66a11 11 0 0 1 16 0"/><path d="M915 58a21 21 0 0 1 30 0"/><path d="M908 50a31 31 0 0 1 44 0"/>
+</g>
+</g>
+<text x="1060" y="290" text-anchor="middle" class="lbl">HOME</text>
+
+<circle r="3.5" fill="#58a6ff" opacity="0"><animateMotion dur="2.4s" begin="0.00s" repeatCount="indefinite"><mpath xlink:href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#58a6ff" opacity="0"><animateMotion dur="2.4s" begin="1.20s" repeatCount="indefinite"><mpath xlink:href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" begin="1.20s" repeatCount="indefinite"/></circle>
+<circle r="3.5" fill="#3fb950" opacity="0"><animateMotion dur="2.4s" begin="0.00s" repeatCount="indefinite"><mpath xlink:href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#3fb950" opacity="0"><animateMotion dur="2.4s" begin="1.20s" repeatCount="indefinite"><mpath xlink:href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" begin="1.20s" repeatCount="indefinite"/></circle>
+</svg>
